@@ -1,0 +1,39 @@
+# RAG Query Pipeline Configuration
+# ---------------------------------
+# Customize these settings for your use case.
+
+# LLM settings
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.1
+
+# Embedding model settings
+embedding:
+  model: "text-embedding-3-small"
+
+# Document ingestion
+ingestion:
+  input_dir: "data/sample_docs"
+  recursive: false
+  required_exts: null  # e.g., [".txt", ".pdf", ".md"]
+  exclude_hidden: true
+
+# Text splitting (node parsing)
+node_parser:
+  chunk_size: 1024
+  chunk_overlap: 200
+
+# Vector index
+index:
+  insert_batch_size: 2048
+  show_progress: true
+
+# Query engine
+query_engine:
+  similarity_top_k: 3
+  response_mode: "compact"  # compact, refine, tree_summarize, simple_summarize
+  streaming: false
+
+# Storage / persistence
+storage:
+  persist_dir: "storage"
